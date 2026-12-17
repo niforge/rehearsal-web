@@ -1,3 +1,3 @@
-import { renderTally } from './tally.js';
+import { renderTally } from './counter.js';
 
 renderTally(document.querySelector('#app'));
