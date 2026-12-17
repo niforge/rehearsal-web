@@ -1,0 +1,29 @@
+# Forthway's settings for niforge/rehearsal-web, drafted by forthway init from main.
+# A comment over each line says why it is there. A change to this
+# file always waits for a person.
+version: 1
+# The checks that judge every change: each runs at the repository's
+# root, in the sandbox, offline, and all must pass. Check that they
+# are your tests.
+gates:
+  # From Makefile's check target.
+  - make check
+# The commands the gates need on the box's PATH: a box without one
+# leaves the change to a box that has it.
+tools: [node, make]
+# How long the gates may take on one change before Forthway files an
+# issue about it; it stops nothing. Twice what they took on main, and
+# at least 10.
+gate_budget_minutes: 10
+# Changes to these paths wait for you. Add your own risky paths, such
+# as sign-in, payments and migrations: this list is the main thing to
+# get right.
+risk:
+  - class: checks and dependencies
+    why: what runs the checks, and the code they pull in
+    paths:
+      - .github/
+      - package.json
+      - package-lock.json
+      - Makefile
+      - mise.toml
