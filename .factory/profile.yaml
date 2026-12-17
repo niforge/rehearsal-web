@@ -27,3 +27,15 @@ risk:
       - package-lock.json
       - Makefile
       - mise.toml
+
+stations: [walk]
+walk:
+  device: web
+  up:
+    - {run: make walk-up, say: starting the app, log: /tmp/app.log}
+    - {run: web serve -bed 5173, say: starting the browser, boots: true}
+  down: ["true"]
+  probe: web open /
+  notes: >-
+    A one-page counter: a heading, the count, and an "Add one" button.
+    Nobody signs in.
