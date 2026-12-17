@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { renderTally } from '../src/tally.js';
+import { renderTally } from '../src/counter.js';
 
 describe('renderTally', () => {
   it('adds one on each click', () => {
